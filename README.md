@@ -4,6 +4,8 @@
 
 <h1 align="center">Wafra — وفرة</h1>
 
+The [dashboard](https://rawadalokla7.github.io/Wafra/dashboard) shows dated USD reference rates for six Gulf currencies from [Frankfurter](https://frankfurter.dev/). It requests public symbols only, discards invalid or old quotes and keeps reference data separate from sample balances. Guest transfers are simulations. No money moves.
+
 <p align="center">
   A bilingual (Arabic/English) digital banking dashboard concept, built for the Gulf fintech market.<br/>
   React · TypeScript · Tailwind · Supabase (Auth + Postgres + RLS)

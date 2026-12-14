@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Sidebar } from '../components/dashboard/Sidebar'
 import { Topbar } from '../components/dashboard/Topbar'
 import { CardsCarousel } from '../components/dashboard/CardsCarousel'
+import { ReferenceRates } from '../components/dashboard/ReferenceRates'
 import { TransactionsList } from '../components/dashboard/TransactionsList'
 import { SpendingChart } from '../components/dashboard/SpendingChart'
 import { BudgetGoals } from '../components/dashboard/BudgetGoals'
@@ -81,6 +82,7 @@ function AccountDashboard({ dark, onToggleDark }: Props) {
                     <StatCard label={t('dash_expense')} value={`${expense.toLocaleString()} SAR`} icon={<IconArrowUp />} />
                   </div>
 
+                  <ReferenceRates ar={isAr} />
                   <CardsCarousel accounts={accounts} />
 
                   <div className="grid gap-6 lg:grid-cols-3">
