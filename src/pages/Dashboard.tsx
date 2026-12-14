@@ -5,6 +5,7 @@ import { Topbar } from '../components/dashboard/Topbar'
 import { CardsCarousel } from '../components/dashboard/CardsCarousel'
 import { ReferenceRates } from '../components/dashboard/ReferenceRates'
 import { TransactionsList } from '../components/dashboard/TransactionsList'
+import { Statement } from '../components/dashboard/Statement'
 import { SpendingChart } from '../components/dashboard/SpendingChart'
 import { BudgetGoals } from '../components/dashboard/BudgetGoals'
 import { StatCard } from '../components/dashboard/StatCard'
@@ -116,7 +117,7 @@ function AccountDashboard({ dark, onToggleDark }: Props) {
                 <div className="mx-auto max-w-4xl">
                   <h1 className="text-2xl font-bold">{t('dash_transactions')}</h1>
                   <Card className="mt-6">
-                    <TransactionsList transactions={transactions} />
+                      <Statement rows={transactions} ar={isAr} demo={!isLive} />
                   </Card>
                 </div>
               )}
