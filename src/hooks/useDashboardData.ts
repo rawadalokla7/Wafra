@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '../context/useAuth'
 import { isSupabaseConfigured } from '../lib/supabase'
@@ -17,26 +17,32 @@ export function useDashboardData() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
+  const requestId = useRef(0)
+
   const loadDemo = useCallback(() => {
+    requestId.current += 1
     setAccounts(mockAccounts)
     setTransactions(mockTransactions)
-    setGoals(goalSeeds.map((g) => ({ id: g.id, name: t(g.key), target: g.target, saved: g.saved, currency: g.currency })))
+    setGoals(goalSeeds.map((g) => ({ id: g.id, name: g.key, target: g.target, saved: g.saved, currency: g.currency })))
     setError('')
     setLoading(false)
-  }, [t])
+  }, [])
 
   const loadLive = useCallback(async () => {
+    const id = ++requestId.current
     setLoading(true)
     setError('')
     try {
       const [acc, tx, gl] = await Promise.all([api.fetchAccounts(), api.fetchTransactions(), api.fetchGoals()])
+      if (id !== requestId.current) return
       setAccounts(acc)
       setTransactions(tx)
       setGoals(gl)
     } catch (e) {
+      if (id !== requestId.current) return
       setError(e instanceof Error ? e.message : String(e))
     } finally {
-      setLoading(false)
+      if (id === requestId.current) setLoading(false)
     }
   }, [])
 
@@ -47,8 +53,8 @@ export function useDashboardData() {
 
   useEffect(() => {
     refresh()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isLive, t])
+    return () => { requestId.current += 1 }
+  }, [refresh, user?.id])
 
   const addGoal = useCallback(
     async (name: string, target: number) => {
@@ -64,6 +70,9 @@ export function useDashboardData() {
 
   const transfer = useCallback(
     async (amount: number, recipient: string, note?: string) => {
+      if (!Number.isFinite(amount) || amount <= 0 || !recipient.trim()) {
+        throw new Error(t('auth_error_generic'))
+      }
       if (isLive) {
         await api.makeTransfer(amount, recipient, note)
         await loadLive()
@@ -82,5 +91,9 @@ export function useDashboardData() {
     [isLive, loadLive, accounts, t],
   )
 
-  return { isLive, loading, error, accounts, transactions, goals, addGoal, transfer, refresh }
+  const visibleGoals = isLive ? goals : goals.map((goal) => {
+    const seed = goalSeeds.find(({ id }) => id === goal.id)
+    return seed ? { ...goal, name: t(seed.key) } : goal
+  })
+  return { isLive, loading, error, accounts, transactions, goals: visibleGoals, addGoal, transfer, refresh }
 }

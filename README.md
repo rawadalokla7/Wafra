@@ -39,9 +39,16 @@ Wafra is a portfolio project simulating a Gulf digital bank: a marketing site pl
 - **Tested** — Vitest + Testing Library unit tests for business logic and components
 - **CI/CD** — GitHub Actions lints, tests, and deploys automatically on every push
 
-## Screenshots
+## Explore the demo
 
-> _Add a few screenshots or a short screen recording here (landing page, dashboard, transfer flow, Arabic view) — this is the first thing recruiters look at. A quick way: open the live demo, use your browser's screenshot tool, and drag the images into this section on GitHub._
+[Open the web app](https://rawadalokla7.github.io/Wafra/) · [Watch a 12-second motion concept](https://rawadalokla7.github.io/Rawad-Portfolio/showcase/#finance)
+
+Switch between Arabic and English, compare the spending categories and explore savings goals. The motion study illustrates a product idea using fictional data. Use the web app for the actual interface.
+
+- [Dashboard](src/pages/Dashboard.tsx) and [data hook](src/hooks/useDashboardData.ts)
+- [Spending logic](src/lib/spending.ts) and [unit tests](src/lib/__tests__/)
+
+This is a simulated banking experience. No real funds are held or moved.
 
 ## Brand identity
 

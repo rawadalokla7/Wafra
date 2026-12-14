@@ -14,6 +14,7 @@ import { Card } from '../components/ui/Card'
 import { Button } from '../components/ui/Button'
 import { IconCoins, IconArrowDown, IconArrowUp } from '../components/icons'
 import { useDashboardData } from '../hooks/useDashboardData'
+import { useAuth } from '../context/useAuth'
 import { currencySymbol } from '../lib/currency'
 
 interface Props {
@@ -21,7 +22,13 @@ interface Props {
   onToggleDark: () => void
 }
 
-export function Dashboard({ dark, onToggleDark }: Props) {
+export function Dashboard(props: Props) {
+  const { user, loading } = useAuth()
+  if (loading) return <DashboardSkeleton />
+  return <AccountDashboard key={user?.id ?? 'guest'} {...props} />
+}
+
+function AccountDashboard({ dark, onToggleDark }: Props) {
   const { t, i18n } = useTranslation()
   const isAr = i18n.language === 'ar'
   const [active, setActive] = useState('overview')

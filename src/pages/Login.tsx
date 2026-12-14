@@ -14,7 +14,7 @@ interface Props {
 }
 
 export function Login({ dark, onToggleDark }: Props) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const navigate = useNavigate()
   const { user, loading: authLoading } = useAuth()
   const [tab, setTab] = useState<'password' | 'otp'>('password')
@@ -149,6 +149,9 @@ export function Login({ dark, onToggleDark }: Props) {
           {t('auth_create_one')}
         </Link>
       </p>
+      <Link className="mt-4 block text-center text-sm underline" to="/dashboard">
+        {i18n.language.startsWith('ar') ? 'استكشف اللوحة ببيانات تجريبية دون تسجيل' : 'Explore the demo dashboard without signing in'}
+      </Link>
     </AuthShell>
   )
 }
