@@ -14,8 +14,6 @@ The [dashboard](https://rawadalokla7.github.io/Wafra/dashboard) shows dated USD 
 <p align="center">
   <a href="https://github.com/rawadalokla7/Wafra/actions/workflows/deploy-pages.yml"><img src="https://github.com/rawadalokla7/Wafra/actions/workflows/deploy-pages.yml/badge.svg" alt="Deploy status" /></a>
   <img src="https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white" alt="TypeScript strict" />
-  <img src="https://img.shields.io/badge/tests-passing-2EA44F" alt="Tests passing" />
-  <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license" />
 </p>
 
 <p align="center">
@@ -24,6 +22,18 @@ The [dashboard](https://rawadalokla7.github.io/Wafra/dashboard) shows dated USD 
 </p>
 
 ---
+
+## Review the dashboard in two minutes
+
+**Independent engineering project by [Rawad Khaled Alokla](https://github.com/rawadalokla7).** The guest flow uses sample balances. No deposits, payments or transfers are processed.
+
+1. Open the [guest dashboard](https://rawadalokla7.github.io/Wafra/dashboard) and add a savings goal.
+2. Switch between Arabic and English. The layout changes direction while the goal stays in place.
+3. Compare the dated currency quotes with the sample balances. A missing or stale rate must never become a zero balance.
+
+### How I checked it
+
+Run `npm ci`, `npm run lint`, `npm test` and `npm run build` on Node.js 22. A local Vitest run on 15 December 2026 passed 22 tests across seven files. The [deployment workflow](.github/workflows/deploy-pages.yml) shows which checks run on pushes to main. These checks cover UI and business logic, not live banking infrastructure.
 
 ## What this is
 
@@ -39,7 +49,7 @@ Wafra is a portfolio project simulating a Gulf digital bank: a marketing site pl
 - **Fully responsive** — hamburger nav on the marketing site, bottom tab bar on the dashboard
 - **Accessible** — visible focus states, `prefers-reduced-motion` respected
 - **Tested** — Vitest + Testing Library unit tests for business logic and components
-- **CI/CD** — GitHub Actions lints, tests, and deploys automatically on every push
+- **CI/CD** — GitHub Actions lints, tests, and deploys on pushes to main after checks pass
 
 ## Explore the demo
 
