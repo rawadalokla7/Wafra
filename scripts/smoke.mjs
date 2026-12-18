@@ -51,7 +51,11 @@ const fit = async (name) => {
   const x = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth)
   if (x > 1) errors.push([name, x])
 }
-const nav = (i) => p.locator('aside nav button').nth(i).click()
+const nav = async (i) => {
+  const button = p.locator('aside nav button').nth(i)
+  await button.click()
+  await p.locator('aside nav button[aria-current="page"]').and(button).waitFor()
+}
 const q = (s) => p.locator('dialog ' + s)
 try {
   await p.goto(root)
@@ -172,6 +176,8 @@ try {
   await click('تأكيد')
   await p.locator('dialog').waitFor({ state: 'hidden' })
   await nav(0)
+  assert.equal(await p.evaluate(() => JSON.parse(localStorage.getItem('wafra:book:v1:local')).book.owner), 'ندى')
+  await p.locator('h1').filter({ hasText: 'ندى' }).waitFor()
   assert.ok((await p.locator('h1').innerText()).includes('ندى'))
   await nav(3)
   await click('إضافة هدف')
