@@ -12,8 +12,7 @@ export function Button({ variant = 'primary', children, className = '', ...props
   const variants: Record<string, string> = {
     primary:
       'bg-emerald-600 text-sand-50 hover:bg-emerald-700 dark:bg-emerald-400 dark:text-emerald-900 dark:hover:bg-emerald-300',
-    gold:
-      'bg-gold-500 text-emerald-900 hover:bg-gold-400',
+    gold: 'bg-gold-500 text-emerald-900 hover:bg-gold-400',
     ghost:
       'bg-transparent border border-[var(--border-strong)] text-[var(--text-primary)] hover:bg-[var(--bg-secondary)]',
   }

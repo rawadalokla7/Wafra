@@ -31,7 +31,7 @@ export function ForgotPassword({ dark, onToggleDark }: Props) {
     }
     setLoading(true)
     const { error: err } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/reset-password`,
+      redirectTo: new URL(import.meta.env.BASE_URL + 'reset-password/', location.origin).href,
     })
     setLoading(false)
     // Always show the same success state, whether or not the email exists,
@@ -41,20 +41,37 @@ export function ForgotPassword({ dark, onToggleDark }: Props) {
   }
 
   return (
-    <AuthShell dark={dark} onToggleDark={onToggleDark} title={t('auth_forgot_title')} subtitle={t('auth_forgot_sub')}>
+    <AuthShell
+      dark={dark}
+      onToggleDark={onToggleDark}
+      title={t('auth_forgot_title')}
+      subtitle={t('auth_forgot_sub')}
+    >
       {!isSupabaseConfigured && (
-        <p className="mb-4 rounded-md p-3 text-xs" style={{ background: 'var(--bg-secondary)', color: 'var(--accent-gold)' }}>
+        <p
+          className="mb-4 rounded-md p-3 text-xs"
+          style={{ background: 'var(--bg-secondary)', color: 'var(--accent-gold)' }}
+        >
           {t('auth_setup_notice')}
         </p>
       )}
 
       {sent ? (
-        <p className="rounded-md p-3 text-sm" style={{ background: 'var(--bg-secondary)', color: 'var(--accent)' }}>
+        <p
+          className="rounded-md p-3 text-sm"
+          style={{ background: 'var(--bg-secondary)', color: 'var(--accent)' }}
+        >
           {t('auth_reset_sent')}
         </p>
       ) : (
         <div className="flex flex-col gap-4">
-          <Input label={t('auth_email_label')} type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" />
+          <Input
+            label={t('auth_email_label')}
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="you@example.com"
+          />
           {error && <p className="text-xs text-red-500">{error}</p>}
           <Button variant="gold" disabled={!email || loading} onClick={handleSubmit}>
             {t('auth_send_reset_link')}

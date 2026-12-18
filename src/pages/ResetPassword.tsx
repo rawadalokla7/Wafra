@@ -43,24 +43,49 @@ export function ResetPassword({ dark, onToggleDark }: Props) {
   }
 
   return (
-    <AuthShell dark={dark} onToggleDark={onToggleDark} title={t('auth_reset_title')} subtitle={t('auth_reset_sub')}>
+    <AuthShell
+      dark={dark}
+      onToggleDark={onToggleDark}
+      title={t('auth_reset_title')}
+      subtitle={t('auth_reset_sub')}
+    >
       {!isSupabaseConfigured && (
-        <p className="mb-4 rounded-md p-3 text-xs" style={{ background: 'var(--bg-secondary)', color: 'var(--accent-gold)' }}>
+        <p
+          className="mb-4 rounded-md p-3 text-xs"
+          style={{ background: 'var(--bg-secondary)', color: 'var(--accent-gold)' }}
+        >
           {t('auth_setup_notice')}
         </p>
       )}
 
       {success ? (
         <div className="flex flex-col gap-4">
-          <p className="rounded-md p-3 text-sm" style={{ background: 'var(--bg-secondary)', color: 'var(--accent)' }}>
+          <p
+            className="rounded-md p-3 text-sm"
+            style={{ background: 'var(--bg-secondary)', color: 'var(--accent)' }}
+          >
             {t('auth_reset_success')}
           </p>
-          <Button variant="gold" onClick={() => navigate('/login')}>{t('auth_back_to_login')}</Button>
+          <Button variant="gold" onClick={() => navigate('/login')}>
+            {t('auth_back_to_login')}
+          </Button>
         </div>
       ) : (
         <div className="flex flex-col gap-4">
-          <Input label={t('auth_new_password_label')} type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" />
-          <Input label={t('auth_confirm_password_label')} type="password" value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder="••••••••" />
+          <Input
+            label={t('auth_new_password_label')}
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="••••••••"
+          />
+          <Input
+            label={t('auth_confirm_password_label')}
+            type="password"
+            value={confirm}
+            onChange={(e) => setConfirm(e.target.value)}
+            placeholder="••••••••"
+          />
           {error && <p className="text-xs text-red-500">{error}</p>}
           <Button variant="gold" disabled={!password || !confirm || loading} onClick={handleSubmit}>
             {t('auth_reset_button')}

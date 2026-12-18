@@ -1,3 +1,4 @@
+-- LEGACY REFERENCE ONLY. Superseded by migrations/202612180001_finance_books.sql. Do not apply to a new project.
 -- Wafra — database schema (hardened)
 -- Run this in your Supabase project: SQL Editor → New query → paste → Run
 --

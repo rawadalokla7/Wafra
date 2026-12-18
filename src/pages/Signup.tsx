@@ -25,7 +25,7 @@ export function Signup({ dark, onToggleDark }: Props) {
   const [success, setSuccess] = useState(false)
 
   useEffect(() => {
-    if (!authLoading && user && !success) navigate('/dashboard', { replace: true })
+    if (!authLoading && user && !success) navigate('/account', { replace: true })
   }, [authLoading, user, success, navigate])
 
   const handleSignup = async () => {
@@ -47,7 +47,11 @@ export function Signup({ dark, onToggleDark }: Props) {
       return
     }
     setLoading(true)
-    const { error: err } = await supabase.auth.signUp({ email, password })
+    const { error: err } = await supabase.auth.signUp({
+      email,
+      password,
+      options: { emailRedirectTo: new URL(import.meta.env.BASE_URL + 'account/', location.origin).href },
+    })
     setLoading(false)
     if (err) setError(err.message || t('auth_error_generic'))
     else setSuccess(true)
@@ -56,25 +60,54 @@ export function Signup({ dark, onToggleDark }: Props) {
   if (authLoading || (user && !success)) return null
 
   return (
-    <AuthShell dark={dark} onToggleDark={onToggleDark} title={t('auth_signup_title')} subtitle={t('auth_signup_sub')}>
+    <AuthShell
+      dark={dark}
+      onToggleDark={onToggleDark}
+      title={t('auth_signup_title')}
+      subtitle={t('auth_signup_sub')}
+    >
       {!isSupabaseConfigured && (
-        <p className="mb-4 rounded-md p-3 text-xs" style={{ background: 'var(--bg-secondary)', color: 'var(--accent-gold)' }}>
+        <p
+          className="mb-4 rounded-md p-3 text-xs"
+          style={{ background: 'var(--bg-secondary)', color: 'var(--accent-gold)' }}
+        >
           {t('auth_setup_notice')}
         </p>
       )}
 
       {success ? (
-        <p className="rounded-md p-3 text-sm" style={{ background: 'var(--bg-secondary)', color: 'var(--accent)' }}>
+        <p
+          className="rounded-md p-3 text-sm"
+          style={{ background: 'var(--bg-secondary)', color: 'var(--accent)' }}
+        >
           {t('auth_signup_success')}
         </p>
       ) : (
         <div className="flex flex-col gap-4">
-          <Input label={t('auth_email_label')} type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" />
+          <Input
+            label={t('auth_email_label')}
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="you@example.com"
+          />
           <div>
-            <Input label={t('auth_password_label')} type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" />
+            <Input
+              label={t('auth_password_label')}
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="••••••••"
+            />
             <p className="mt-1 text-xs text-[var(--text-muted)]">{t('auth_weak_password')}</p>
           </div>
-          <Input label={t('auth_confirm_password_label')} type="password" value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder="••••••••" />
+          <Input
+            label={t('auth_confirm_password_label')}
+            type="password"
+            value={confirm}
+            onChange={(e) => setConfirm(e.target.value)}
+            placeholder="••••••••"
+          />
           {error && <p className="text-xs text-red-500">{error}</p>}
           <Button variant="gold" disabled={!email || !password || !confirm || loading} onClick={handleSignup}>
             {t('auth_signup_button')}

@@ -91,7 +91,10 @@ export function MfaSettings() {
   return (
     <div className="rounded-card border border-[var(--border)] bg-[var(--bg-elevated)] p-6">
       <div className="flex items-start gap-3">
-        <div className="grid h-10 w-10 shrink-0 place-items-center rounded-md" style={{ background: 'var(--bg-secondary)', color: 'var(--accent)' }}>
+        <div
+          className="grid h-10 w-10 shrink-0 place-items-center rounded-md"
+          style={{ background: 'var(--bg-secondary)', color: 'var(--accent)' }}
+        >
           <IconShield />
         </div>
         <div className="flex-1">
@@ -110,12 +113,19 @@ export function MfaSettings() {
           <p className="mt-1.5 text-sm text-[var(--text-secondary)]">{t('mfa_desc')}</p>
 
           {!isSupabaseConfigured && (
-            <p className="mt-3 rounded-md p-2.5 text-xs" style={{ background: 'var(--bg-secondary)', color: 'var(--accent-gold)' }}>
+            <p
+              className="mt-3 rounded-md p-2.5 text-xs"
+              style={{ background: 'var(--bg-secondary)', color: 'var(--accent-gold)' }}
+            >
               {t('mfa_setup_notice')}
             </p>
           )}
 
-          {message && <p className="mt-3 text-xs" style={{ color: 'var(--accent)' }}>{message}</p>}
+          {message && (
+            <p className="mt-3 text-xs" style={{ color: 'var(--accent)' }}>
+              {message}
+            </p>
+          )}
           {error && <p className="mt-3 text-xs text-red-500">{error}</p>}
 
           {!enrolling && !enrolled && (
@@ -129,8 +139,18 @@ export function MfaSettings() {
           {enrolling && qrCode && (
             <div className="mt-4 flex flex-col gap-3">
               <p className="text-sm">{t('mfa_scan_qr')}</p>
-              <img src={qrCode} alt="TOTP QR code" className="h-40 w-40 rounded-md border border-[var(--border)] bg-white p-2" />
-              <Input label={t('mfa_code_label')} value={code} onChange={(e) => setCode(e.target.value)} placeholder="123456" maxLength={6} />
+              <img
+                src={qrCode}
+                alt="TOTP QR code"
+                className="h-40 w-40 rounded-md border border-[var(--border)] bg-white p-2"
+              />
+              <Input
+                label={t('mfa_code_label')}
+                value={code}
+                onChange={(e) => setCode(e.target.value)}
+                placeholder="123456"
+                maxLength={6}
+              />
               <div className="flex gap-3">
                 <Button variant="gold" disabled={code.length < 6 || loading} onClick={confirmEnroll}>
                   {t('mfa_confirm_button')}

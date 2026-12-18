@@ -20,7 +20,7 @@ export function Login({ dark, onToggleDark }: Props) {
   const [tab, setTab] = useState<'password' | 'otp'>('password')
 
   useEffect(() => {
-    if (!authLoading && user) navigate('/dashboard', { replace: true })
+    if (!authLoading && user) navigate('/account', { replace: true })
   }, [authLoading, user, navigate])
 
   const [email, setEmail] = useState('')
@@ -45,7 +45,7 @@ export function Login({ dark, onToggleDark }: Props) {
     const { error: err } = await supabase.auth.signInWithPassword({ email, password })
     setLoading(false)
     if (err) setError(err.message || t('auth_error_generic'))
-    else navigate('/dashboard')
+    else navigate('/account')
   }
 
   const handleSendOtp = async () => {
@@ -59,7 +59,13 @@ export function Login({ dark, onToggleDark }: Props) {
       return
     }
     setLoading(true)
-    const { error: err } = await supabase.auth.signInWithOtp({ email, options: { shouldCreateUser: true } })
+    const { error: err } = await supabase.auth.signInWithOtp({
+      email,
+      options: {
+        shouldCreateUser: false,
+        emailRedirectTo: new URL(import.meta.env.BASE_URL + 'account/', location.origin).href,
+      },
+    })
     setLoading(false)
     if (err) setError(err.message || t('auth_error_generic'))
     else setOtpSent(true)
@@ -71,13 +77,18 @@ export function Login({ dark, onToggleDark }: Props) {
     const { error: err } = await supabase.auth.verifyOtp({ email, token: otpCode, type: 'email' })
     setLoading(false)
     if (err) setError(err.message || t('auth_error_generic'))
-    else navigate('/dashboard')
+    else navigate('/account')
   }
 
   if (authLoading || user) return null
 
   return (
-    <AuthShell dark={dark} onToggleDark={onToggleDark} title={t('auth_login_title')} subtitle={t('auth_login_sub')}>
+    <AuthShell
+      dark={dark}
+      onToggleDark={onToggleDark}
+      title={t('auth_login_title')}
+      subtitle={t('auth_login_sub')}
+    >
       <div className="mb-5 flex rounded-md p-1" style={{ background: 'var(--bg-secondary)' }}>
         {(['password', 'otp'] as const).map((key) => (
           <button
@@ -98,18 +109,36 @@ export function Login({ dark, onToggleDark }: Props) {
       </div>
 
       {!isSupabaseConfigured && (
-        <p className="mb-4 rounded-md p-3 text-xs" style={{ background: 'var(--bg-secondary)', color: 'var(--accent-gold)' }}>
+        <p
+          className="mb-4 rounded-md p-3 text-xs"
+          style={{ background: 'var(--bg-secondary)', color: 'var(--accent-gold)' }}
+        >
           {t('auth_setup_notice')}
         </p>
       )}
 
       {tab === 'password' && (
         <div className="flex flex-col gap-4">
-          <Input label={t('auth_email_label')} type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" />
-          <Input label={t('auth_password_label')} type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" />
+          <Input
+            label={t('auth_email_label')}
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="you@example.com"
+          />
+          <Input
+            label={t('auth_password_label')}
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="••••••••"
+          />
           {error && <p className="text-xs text-red-500">{error}</p>}
           <div className="flex justify-end">
-            <Link to="/forgot-password" className="text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
+            <Link
+              to="/forgot-password"
+              className="text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            >
               {t('auth_forgot_password')}
             </Link>
           </div>
@@ -121,15 +150,30 @@ export function Login({ dark, onToggleDark }: Props) {
 
       {tab === 'otp' && (
         <div className="flex flex-col gap-4">
-          <Input label={t('auth_email_label')} type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" disabled={otpSent} />
+          <Input
+            label={t('auth_email_label')}
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="you@example.com"
+            disabled={otpSent}
+          />
           {!otpSent ? (
             <Button variant="gold" disabled={!email || loading} onClick={handleSendOtp}>
               {t('auth_send_otp')}
             </Button>
           ) : (
             <>
-              <p className="text-xs" style={{ color: 'var(--accent)' }}>{t('auth_otp_sent')}</p>
-              <Input label={t('auth_otp_label')} value={otpCode} onChange={(e) => setOtpCode(e.target.value)} placeholder="123456" maxLength={6} />
+              <p className="text-xs" style={{ color: 'var(--accent)' }}>
+                {t('auth_otp_sent')}
+              </p>
+              <Input
+                label={t('auth_otp_label')}
+                value={otpCode}
+                onChange={(e) => setOtpCode(e.target.value)}
+                placeholder="123456"
+                maxLength={6}
+              />
               {error && <p className="text-xs text-red-500">{error}</p>}
               <Button variant="gold" disabled={otpCode.length < 6 || loading} onClick={handleVerifyOtp}>
                 {t('auth_verify_otp')}
@@ -150,7 +194,9 @@ export function Login({ dark, onToggleDark }: Props) {
         </Link>
       </p>
       <Link className="mt-4 block text-center text-sm underline" to="/dashboard">
-        {i18n.language.startsWith('ar') ? 'استكشف اللوحة ببيانات تجريبية دون تسجيل' : 'Explore the demo dashboard without signing in'}
+        {i18n.language.startsWith('ar')
+          ? 'استكشف اللوحة ببيانات تجريبية دون تسجيل'
+          : 'Explore the demo dashboard without signing in'}
       </Link>
     </AuthShell>
   )

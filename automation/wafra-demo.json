@@ -1,0 +1,101 @@
+{
+  "name": "Wafra | Local demo reports",
+  "nodes": [
+    {
+      "id": "cbfda4ce-2005-461c-bc35-097d839d5500",
+      "name": "Run sample",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "cbfda4ce-2005-461c-bc35-097d839d5501",
+      "name": "Demo totals",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "return [{json:{\"format\":\"wafra-summary-v1\",\"mode\":\"fixture\",\"month\":\"2026-07\",\"unit\":\"SAR\",\"income\":1250000,\"expense\":470000,\"week\":120000,\"recurring\":300000,\"budgets\":[{\"category\":\"food\",\"cap\":60000,\"used\":52000}],\"goals\":[{\"saved\":915000,\"goal\":1500000}]}}]"
+      },
+      "position": [
+        245,
+        0
+      ]
+    },
+    {
+      "id": "cbfda4ce-2005-461c-bc35-097d839d5502",
+      "name": "Local demo webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "wafra-demo-summary",
+        "responseMode": "lastNode",
+        "responseData": "firstEntryJson",
+        "options": {}
+      },
+      "position": [
+        245,
+        240
+      ]
+    },
+    {
+      "id": "cbfda4ce-2005-461c-bc35-097d839d5503",
+      "name": "Monthly and weekly digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "const input=$input.first().json;const x=input.body??input\nif(x.format!=='wafra-summary-v1'||!['demo','fixture'].includes(x.mode)||!/^\\d{4}-\\d{2}$/.test(x.month)||!/^([A-Z]{3})$/.test(x.unit))throw Error('Use a Wafra demo summary only')\nconst count=v=>{if(!Number.isSafeInteger(v)||v<0)throw Error('Invalid totals');return v}\nconst amount=v=>(v/100).toFixed(2)+' '+x.unit\nconst budgets=x.budgets.filter(y=>count(y.cap)>0&&count(y.used)*100>=80*y.cap).map(y=>({category:String(y.category).slice(0,20),percent:Math.round(y.used*100/y.cap)}))\nconst saved=x.goals.filter(y=>count(y.saved)<count(y.goal)).map(y=>amount(y.goal-y.saved))\nreturn [{json:{month:x.month,monthlyNet:amount(count(x.income)-count(x.expense)),lastSevenDaysExpenses:amount(count(x.week)),budgetAlerts:budgets,remainingGoals:saved,monthlyRecurring:amount(count(x.recurring)),demo:true}}]"
+      },
+      "position": [
+        530,
+        80
+      ]
+    }
+  ],
+  "connections": {
+    "Run sample": {
+      "main": [
+        [
+          {
+            "node": "Demo totals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Demo totals": {
+      "main": [
+        [
+          {
+            "node": "Monthly and weekly digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Local demo webhook": {
+      "main": [
+        [
+          {
+            "node": "Monthly and weekly digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none"
+  },
+  "id": "WafraLocalDemo18"
+}

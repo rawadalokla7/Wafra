@@ -16,7 +16,9 @@ export function AuthShell({ dark, onToggleDark, title, subtitle, children }: Pro
   const toggleLang = () => i18n.changeLanguage(isAr ? 'en' : 'ar')
 
   return (
-    <div className={`relative flex min-h-screen items-center justify-center px-6 py-12 ${isAr ? 'font-cairo' : 'font-inter'}`}>
+    <div
+      className={`relative flex min-h-screen items-center justify-center px-6 py-12 ${isAr ? 'font-cairo' : 'font-inter'}`}
+    >
       <div className="absolute end-6 top-6 flex items-center gap-2">
         <button
           onClick={onToggleDark}
@@ -35,11 +37,7 @@ export function AuthShell({ dark, onToggleDark, title, subtitle, children }: Pro
 
       <div className="w-full max-w-sm">
         <Link to="/" className="mb-8 flex items-center justify-center gap-2">
-          <svg width="30" height="30" viewBox="0 0 64 64">
-            <circle cx="32" cy="32" r="30" fill="none" stroke="var(--accent-gold)" strokeWidth="2" />
-            <path d="M18 40 Q18 22 32 22 Q46 22 46 36" fill="none" stroke="var(--accent)" strokeWidth="5" strokeLinecap="round" />
-            <circle cx="46" cy="36" r="4.5" fill="var(--accent-gold)" />
-          </svg>
+          <img width="34" height="34" alt="" src={import.meta.env.BASE_URL + 'mark.svg'} />
           <span className="text-lg font-bold">{t('brand')}</span>
         </Link>
 

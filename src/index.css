@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -7,7 +5,7 @@
 :root {
   --bg-primary: theme('colors.sand.50');
   --bg-secondary: theme('colors.sand.100');
-  --bg-elevated: #FFFFFF;
+  --bg-elevated: #ffffff;
   --text-primary: theme('colors.emerald.900');
   --text-secondary: theme('colors.sage.600');
   --text-muted: theme('colors.sage.400');
@@ -20,8 +18,8 @@
 
 .dark {
   --bg-primary: theme('colors.emerald.900');
-  --bg-secondary: #0D2A23;
-  --bg-elevated: #10332B;
+  --bg-secondary: #0d2a23;
+  --bg-elevated: #10332b;
   --text-primary: theme('colors.sand.50');
   --text-secondary: theme('colors.sage.400');
   --text-muted: theme('colors.sage.500');
@@ -46,24 +44,29 @@ section[id] {
   }
 }
 
-button, a, input {
+button,
+a,
+input {
   outline-offset: 2px;
 }
 
-button:focus-visible, a:focus-visible {
+button:focus-visible,
+a:focus-visible {
   outline: 2px solid var(--accent-gold);
 }
 
 body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
-html[dir="rtl"] body {
+html[dir='rtl'] body {
   font-family: 'Cairo', sans-serif;
 }
 
-html[dir="ltr"] body {
+html[dir='ltr'] body {
   font-family: 'Inter', sans-serif;
 }

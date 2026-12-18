@@ -43,23 +43,9 @@ export class ErrorBoundary extends Component<Props, State> {
             Something went wrong / صار خطأ
           </h1>
           <p style={{ fontSize: '0.875rem', color: '#5F7A72', maxWidth: 480 }}>
-            {this.state.error.message}
+            {import.meta.env.DEV ? this.state.error.message : 'Please reload · أعد تحميل الصفحة'}
           </p>
-          <pre
-            style={{
-              marginTop: '1rem',
-              maxWidth: 600,
-              overflow: 'auto',
-              fontSize: '0.7rem',
-              textAlign: 'left',
-              background: '#F1EDE3',
-              padding: '0.75rem',
-              borderRadius: 8,
-              direction: 'ltr',
-            }}
-          >
-            {this.state.error.stack}
-          </pre>
+
           <button
             onClick={() => window.location.reload()}
             style={{
